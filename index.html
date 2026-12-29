@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <header class="header">
+            <h1>Student Management System</h1>
+            <p>Manage students and their academic performance</p>
+        </header>
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Passed Students</h3>
+                <h2 id="passedStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Failed Students</h3>
+                <h2 id="failedStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Class Average</h3>
+                <h2 id="classAverage">0%</h2>
+            </div>
+
+        </section>
+
+        <section class="form-section">
+  
+          <h2>Student Information</h2>
+
+            <form id="studentForm">
+
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName"
+                    placeholder="Enter student name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="text" id="rollNumber"
+                    placeholder="Enter roll number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email"
+                    placeholder="Enter email" required>
+                </div>
+
+                <h3>Subject Marks</h3>
+
+                <div class="marks-container">
+
+                    <div class="form-group">
+                        <label for="htmlMarks">HTML Marks</label>
+                        <input type="number" id="htmlMarks"
+                             min="0" max="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cssMarks">CSS Marks</label>
+                        <input type="number" id="cssMarks"
+                             min="0" max="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jsMarks">JavaScript Marks</label>
+                        <input type="number" id="jsMarks"
+                            min="0" max="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="databaseMarks">Database Marks</label>
+                        <input type="number" id="databaseMarks"
+                             min="0" max="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="javaMarks">Java Marks</label>
+                        <input type="number" id="javaMarks"
+                             min="0" max="100" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    Add Student
+                </button>
+
+                <button type="reset">
+                    Clear Form
+                </button>
+
+                <p id="formMessage"></p>
+
+            </form>
+
+        </section>
+
+        <section class="records-section">
+
+            <h2>Student Records</h2>
+
+            <div class="filters">
+
+                <input type="search" id="searchInput"
+                    placeholder="Search by name or roll number">
+
+                <select id="gradeFilter">
+                    <option value="">All Grades</option>
+                    <option value="A+">A+</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="F">F</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Pass">Pass</option>
+                    <option value="Fail">Fail</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Total Marks</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody">
+                    </tbody>
+                </table>
+
+                <p id="emptyMessage">
+                    No student records found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="modal" id="detailsModal">
+
+        <div class="modal-content">
+
+            <button type="button" id="closeModal">
+                &times;
+            </button>
+
+            <h2>Student Performance Details</h2>
+
+            <div id="studentDetails">
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
